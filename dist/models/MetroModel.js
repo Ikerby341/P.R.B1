@@ -1,0 +1,94 @@
+export class MetroModel {
+    constructor(datos) {
+        this.conexionesEncontradas = [];
+        this.lineas = datos.linies;
+        this.conexiones = new Map();
+        this.calcularConexiones();
+    }
+    calcularConexiones() {
+        const estacionLineas = new Map();
+        this.lineas.forEach(linea => {
+            linea.estacions.forEach(estacion => {
+                if (!estacionLineas.has(estacion)) {
+                    estacionLineas.set(estacion, new Set());
+                }
+                estacionLineas.get(estacion).add(linea.nom);
+            });
+        });
+        estacionLineas.forEach((lineas, estacion) => {
+            if (lineas.size > 1) {
+                this.conexiones.set(estacion, lineas);
+                const mensaje = `Connexió en ${estacion}: ${Array.from(lineas).join(', ')}`;
+                this.conexionesEncontradas.push(mensaje);
+            }
+        });
+    }
+    getLineas() {
+        return this.lineas;
+    }
+    getConexionesEncontradas() {
+        return this.conexionesEncontradas;
+    }
+    getEstacionesPorLinea(linea) {
+        const l = this.lineas.find(l => l.nom === linea);
+        return l ? l.estacions : null;
+    }
+    buscarEstacion(parcial) {
+        const results = [];
+        const lowerParcial = parcial.toLowerCase();
+        this.lineas.forEach(linea => {
+            linea.estacions.forEach(estacion => {
+                if (estacion.toLowerCase().includes(lowerParcial)) {
+                    const lineasEstacion = Array.from(this.getLineasPorEstacion(estacion));
+                    const conexiones = this.conexiones.has(estacion) ? Array.from(this.conexiones.get(estacion)) : [];
+                    results.push({
+                        estacion: estacion,
+                        lineas: lineasEstacion,
+                        conexiones: conexiones
+                    });
+                }
+            });
+        });
+        return results.filter((v, i, a) => a.findIndex(r => r.estacion === v.estacion) === i);
+    }
+    getLineasPorEstacion(estacion) {
+        const lineas = new Set();
+        this.lineas.forEach(linea => {
+            if (linea.estacions.includes(estacion)) {
+                lineas.add(linea.nom);
+            }
+        });
+        return lineas;
+    }
+    getConexiones(linea) {
+        const conexiones = [];
+        this.conexiones.forEach((lineas, estacion) => {
+            if (!linea || lineas.has(linea)) {
+                const sortedLineas = Array.from(lineas).sort();
+                conexiones.push(`${sortedLineas.join(' - ')} - ${estacion}`);
+            }
+        });
+        return conexiones;
+    }
+    calcularRuta(estacion1, estacion2) {
+        const lineas1 = Array.from(this.getLineasPorEstacion(estacion1));
+        const lineas2 = Array.from(this.getLineasPorEstacion(estacion2));
+        if (lineas1.length === 0 || lineas2.length === 0) {
+            return null;
+        }
+        const comunes = lineas1.filter(l => lineas2.includes(l));
+        if (comunes.length > 0) {
+            return { lineas1, lineas2, transbordos: 0 };
+        }
+        const transbordos = [];
+        this.conexiones.forEach((lineas, estacion) => {
+            if (lineas1.some(l => lineas.has(l)) && lineas2.some(l => lineas.has(l))) {
+                transbordos.push(estacion);
+            }
+        });
+        if (transbordos.length > 0) {
+            return { lineas1, lineas2, transbordos: 1, estacionesTransbordo: transbordos };
+        }
+        return { lineas1, lineas2, transbordos: 2 };
+    }
+}

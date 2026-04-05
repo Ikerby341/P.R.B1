@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Línies de metro de BCN</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="index.js"></script>
+</head>
+<body>
+    <div id="app">
+        <h1>Línies de metro de BCN</h1>
+        
+        <div id="section1" class="section">
+            <label>Tria una línia (L1-L5):</label>
+            <input type="text" id="input-linea" placeholder="L1, L2, L3, L4 o L5">
+            <select id="select-orden">
+                <option value="normal">Ordre normal</option>
+                <option value="alfabetic">Ordre alfabètic</option>
+                <option value="invers">Ordre invers</option>
+            </select>
+            <button id="btn-buscar-linea">Buscar</button>
+            <div id="output-linea" class="output"></div>
+        </div>
+
+        <div id="section2" class="section">
+            <label>Escriu nom d'estació:</label>
+            <input type="text" id="input-estacion" placeholder="Nom de l'estació">
+            <button id="btn-buscar-estacion">Buscar</button>
+            <div id="output-estacion" class="output"></div>
+        </div>
+
+        <div id="section3" class="section">
+            <label>Connexions de la línia:</label>
+            <input type="text" id="input-linea-conexiones" placeholder="L1, L2, L3, L4 o L5 (deixa buit per a totes)">
+            <button id="btn-buscar-conexiones">Buscar</button>
+            <div id="output-conexiones" class="output"></div>
+        </div>
+
+        <div id="section4" class="section">
+            <label>Estació d'origen i destí:</label>
+            <input type="text" id="input-estacion-origen" placeholder="Estació origen">
+            <input type="text" id="input-estacion-destino" placeholder="Estació destí">
+            <button id="btn-buscar-ruta">Buscar</button>
+            <div id="output-ruta" class="output"></div>
+        </div>
+    </div>
+</body>
+</html>
