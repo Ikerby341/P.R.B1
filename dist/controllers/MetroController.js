@@ -13,11 +13,16 @@ export class MetroController {
         this.view.mostrarMensajeBienvenida(conexiones);
     }
     bindEvents() {
-        document.getElementById('btn-buscar-linea').addEventListener('click', () => this.BuscarLinea());
-        document.getElementById('select-orden').addEventListener('change', () => this.actualizarOrdenLinea());
-        document.getElementById('btn-buscar-estacion').addEventListener('click', () => this.BuscarEstacion());
-        document.getElementById('btn-buscar-conexiones').addEventListener('click', () => this.BuscarConexiones());
-        document.getElementById('btn-buscar-ruta').addEventListener('click', () => this.BuscarRuta());
+        const btnBuscarLinea = document.getElementById('btn-buscar-linea');
+        const selectOrden = document.getElementById('select-orden');
+        const btnBuscarEstacion = document.getElementById('btn-buscar-estacion');
+        const btnBuscarConexiones = document.getElementById('btn-buscar-conexiones');
+        const btnBuscarRuta = document.getElementById('btn-buscar-ruta');
+        btnBuscarLinea.addEventListener('click', () => this.BuscarLinea());
+        selectOrden.addEventListener('change', () => this.actualizarOrdenLinea());
+        btnBuscarEstacion.addEventListener('click', () => this.BuscarEstacion());
+        btnBuscarConexiones.addEventListener('click', () => this.BuscarConexiones());
+        btnBuscarRuta.addEventListener('click', () => this.BuscarRuta());
     }
     actualizarOrdenLinea() {
         const linea = document.getElementById('input-linea').value.trim().toUpperCase();
@@ -38,13 +43,15 @@ export class MetroController {
             this.view.showError(`La línia ${linea} no existeix`);
             return;
         }
-        const naturalOrder = [...estaciones];
+        const naturalOrder = estaciones.slice();
         let lista = naturalOrder;
         if (orden === 'alfabetic') {
-            lista = [...naturalOrder].sort((a, b) => a.estacion.localeCompare(b.estacion, 'ca', { sensitivity: 'base' }));
+            lista = naturalOrder.slice().sort((a, b) => {
+                return a.estacion.localeCompare(b.estacion, 'ca', { sensitivity: 'base' });
+            });
         }
         else if (orden === 'invers') {
-            lista = [...naturalOrder].reverse();
+            lista = naturalOrder.slice().reverse();
         }
         this.view.EstacionesLinea(lista);
     }
