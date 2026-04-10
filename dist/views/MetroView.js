@@ -10,7 +10,10 @@ export class MetroView {
             output.innerHTML = '<p>No s\'han trobat estacions.</p>';
             return;
         }
-        output.innerHTML = `<ul>${estaciones.map(e => `<li>${e}</li>`).join('')}</ul>`;
+        output.innerHTML = `<ul>${estaciones.map(e => {
+            const conexionText = e.conexiones.length > 0 ? ` <span class="conexion">(Connexió amb ${e.conexiones.join(', ')})</span>` : '';
+            return `<li><strong>${e.estacion}</strong>${conexionText}</li>`;
+        }).join('')}</ul>`;
     }
     EstacionSearch(results) {
         const output = document.getElementById('output-estacion');

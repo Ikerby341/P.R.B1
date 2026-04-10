@@ -20,9 +20,18 @@ export class MetroController {
 
     private bindEvents() {
         document.getElementById('btn-buscar-linea')!.addEventListener('click', () => this.BuscarLinea());
+        document.getElementById('select-orden')!.addEventListener('change', () => this.actualizarOrdenLinea());
         document.getElementById('btn-buscar-estacion')!.addEventListener('click', () => this.BuscarEstacion());
         document.getElementById('btn-buscar-conexiones')!.addEventListener('click', () => this.BuscarConexiones());
         document.getElementById('btn-buscar-ruta')!.addEventListener('click', () => this.BuscarRuta());
+    }
+
+    private actualizarOrdenLinea() {
+        const linea = (document.getElementById('input-linea') as HTMLInputElement).value.trim().toUpperCase();
+        if (!linea) {
+            return;
+        }
+        this.BuscarLinea();
     }
 
     private BuscarLinea() {
@@ -40,11 +49,13 @@ export class MetroController {
             return;
         }
 
-        let lista = [...estaciones];
+        const naturalOrder = [...estaciones];
+        let lista = naturalOrder;
+
         if (orden === 'alfabetic') {
-            lista.sort();
+            lista = [...naturalOrder].sort((a, b) => a.estacion.localeCompare(b.estacion, 'ca', { sensitivity: 'base' }));
         } else if (orden === 'invers') {
-            lista.reverse();
+            lista = [...naturalOrder].reverse();
         }
 
         this.view.EstacionesLinea(lista);

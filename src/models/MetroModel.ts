@@ -40,9 +40,20 @@ export class MetroModel {
         return this.conexionesEncontradas;
     }
 
-    getEstacionesPorLinea(linea: string): string[] | null {
+    getEstacionesPorLinea(linea: string): { estacion: string, conexiones: string[] }[] | null {
         const l = this.lineas.find(l => l.nom === linea);
-        return l ? l.estacions : null;
+        if (!l) {
+            return null;
+        }
+
+        return l.estacions.map(estacion => {
+            const lineasEnEstacion = Array.from(this.getLineasPorEstacion(estacion)).sort();
+            const conexiones = lineasEnEstacion.filter(nombreLinea => nombreLinea !== linea);
+            return {
+                estacion,
+                conexiones
+            };
+        });
     }
 
     buscarEstacion(parcial: string): { estacion: string, lineas: string[], conexiones: string[] }[] {

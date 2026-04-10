@@ -31,7 +31,17 @@ export class MetroModel {
     }
     getEstacionesPorLinea(linea) {
         const l = this.lineas.find(l => l.nom === linea);
-        return l ? l.estacions : null;
+        if (!l) {
+            return null;
+        }
+        return l.estacions.map(estacion => {
+            const lineasEnEstacion = Array.from(this.getLineasPorEstacion(estacion)).sort();
+            const conexiones = lineasEnEstacion.filter(nombreLinea => nombreLinea !== linea);
+            return {
+                estacion,
+                conexiones
+            };
+        });
     }
     buscarEstacion(parcial) {
         const results = [];
@@ -89,6 +99,6 @@ export class MetroModel {
         if (transbordos.length > 0) {
             return { lineas1, lineas2, transbordos: 1, estacionesTransbordo: transbordos };
         }
-        return { lineas1, lineas2, transbordos: 2 };
+        return { lineas1, lineas2, transbordos: 2, estacionesTransbordo: transbordos };
     }
 }
